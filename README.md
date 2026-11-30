@@ -1,5 +1,9 @@
 # Secure Small Enterprise Network with Automation
 
+[![Network Automation & Config Audit CI](https://github.com/eighteenparth-cyber/secure-enterprise-network-automation1/actions/workflows/ci.yml/badge.svg)](https://github.com/eighteenparth-cyber/secure-enterprise-network-automation1/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/Python-3.12-blue)
+![License: MIT](https://img.shields.io/badge/License-MIT-green)
+
 A complete 2-site enterprise network architecture (**Headquarters + Branch + Simulated ISP**) engineered with VLSM subnetting, VLAN segmentation, least-privilege ACLs, OSPFv2, NAT/PAT, site-to-site GRE-over-IPsec VPN, secure WPA2/WPA3 Wi-Fi, device hardening, Syslog/SNMPv3 monitoring, and **Python (Netmiko)** automation.
 
 ![Enterprise Topology](./docs/topology.svg)

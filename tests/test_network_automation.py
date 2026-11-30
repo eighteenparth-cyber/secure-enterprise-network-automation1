@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-import shutil
+import ipaddress
+import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -89,6 +91,19 @@ class TestEnterpriseNetworkAutomation(unittest.TestCase):
         self.assertTrue(test_map["acl_guest_isolation_blocked"])
         self.assertTrue(test_map["failover_tunnel0_down_backup_ospf"])
         self.assertTrue(test_map["failover_tunnel0_restored"])
+
+    def test_dns_zone_records_match_vlsm_subnets(self) -> None:
+        plan = json.loads((REPO_ROOT / "docs" / "vlsm-plan.json").read_text(encoding="utf-8"))
+        subnets = [ipaddress.ip_network(s["cidr"]) for s in plan["subnets"]]
+        zone_text = (REPO_ROOT / "configs" / "services" / "dns-zone.db").read_text(encoding="utf-8")
+        a_records = re.findall(r"^\S+\s+IN\s+A\s+(\d+\.\d+\.\d+\.\d+)", zone_text, flags=re.MULTILINE)
+        self.assertGreaterEqual(len(a_records), 10)
+        for ip_str in a_records:
+            addr = ipaddress.ip_address(ip_str)
+            self.assertTrue(
+                any(addr in net for net in subnets),
+                msg=f"DNS A record {ip_str} does not belong to any VLSM subnet",
+            )
 
 
 if __name__ == "__main__":

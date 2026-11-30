@@ -61,12 +61,14 @@ def audit_device_configs(repo_root: Path, inventory_path: Path) -> dict[str, Any
             ("IPsec transform-set", r"^crypto ipsec transform-set"),
             ("NAT overload", r"^ip nat inside source list ACL_NAT_PAT"),
             ("NAT VPN exemption", r"deny\s+ip 10\.10\.0\.0 0\.0\.15\.255 10\.10\.0\.0 0\.0\.15\.255"),
+            ("WAN ACL established return", r"permit tcp any host \S+ established"),
         ],
         "branch_router": [
             ("OSPF", r"^router ospf 1"),
             ("IPsec transform-set", r"^crypto ipsec transform-set"),
             ("NAT overload", r"^ip nat inside source list ACL_NAT_PAT"),
             ("Guest RFC1918 block", r"deny\s+ip any 10\.0\.0\.0 0\.255\.255\.255"),
+            ("WAN ACL established return", r"permit tcp any host \S+ established"),
         ],
         "core_l3_switch": [
             ("L3 IP routing", r"^ip routing"),
