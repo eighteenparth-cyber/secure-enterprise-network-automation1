@@ -1,0 +1,153 @@
+{
+  "supernet": "10.10.0.0/20",
+  "domain": "corp.enterprise.internal",
+  "dns_servers": ["10.10.1.135"],
+  "syslog_server": "10.10.1.140",
+  "snmp_manager": "10.10.1.140",
+  "aaa_server": "10.10.1.145",
+  "vlans": [
+    {"id": 10, "name": "STAFF", "purpose": "Corporate wired and wireless workstations"},
+    {"id": 20, "name": "SERVERS", "purpose": "Internal DNS, AAA, Syslog, SNMP, and app servers"},
+    {"id": 30, "name": "GUEST", "purpose": "Isolated visitor Wi-Fi with Internet-only access"},
+    {"id": 99, "name": "MGMT", "purpose": "Out-of-band/dedicated network device management"}
+  ],
+  "subnets": [
+    {
+      "site": "HQ",
+      "vlan_id": 10,
+      "name": "HQ-STAFF",
+      "cidr": "10.10.0.0/24",
+      "netmask": "255.255.255.0",
+      "gateway": "10.10.0.1",
+      "dhcp_range": "10.10.0.50-10.10.0.240",
+      "required_hosts": 200,
+      "usable_hosts": 254
+    },
+    {
+      "site": "HQ",
+      "vlan_id": 30,
+      "name": "HQ-GUEST",
+      "cidr": "10.10.1.0/25",
+      "netmask": "255.255.255.128",
+      "gateway": "10.10.1.1",
+      "dhcp_range": "10.10.1.20-10.10.1.120",
+      "required_hosts": 120,
+      "usable_hosts": 126
+    },
+    {
+      "site": "HQ",
+      "vlan_id": 20,
+      "name": "HQ-SERVERS",
+      "cidr": "10.10.1.128/26",
+      "netmask": "255.255.255.192",
+      "gateway": "10.10.1.129",
+      "dhcp_range": null,
+      "required_hosts": 50,
+      "usable_hosts": 62
+    },
+    {
+      "site": "HQ",
+      "vlan_id": 99,
+      "name": "HQ-MGMT",
+      "cidr": "10.10.1.192/27",
+      "netmask": "255.255.255.224",
+      "gateway": "10.10.1.193",
+      "dhcp_range": null,
+      "required_hosts": 25,
+      "usable_hosts": 30
+    },
+    {
+      "site": "BRANCH",
+      "vlan_id": 10,
+      "name": "BR-STAFF",
+      "cidr": "10.10.2.0/25",
+      "netmask": "255.255.255.128",
+      "gateway": "10.10.2.1",
+      "dhcp_range": "10.10.2.20-10.10.2.120",
+      "required_hosts": 100,
+      "usable_hosts": 126
+    },
+    {
+      "site": "BRANCH",
+      "vlan_id": 30,
+      "name": "BR-GUEST",
+      "cidr": "10.10.2.128/26",
+      "netmask": "255.255.255.192",
+      "gateway": "10.10.2.129",
+      "dhcp_range": "10.10.2.140-10.10.2.185",
+      "required_hosts": 60,
+      "usable_hosts": 62
+    },
+    {
+      "site": "BRANCH",
+      "vlan_id": 20,
+      "name": "BR-SERVERS",
+      "cidr": "10.10.2.192/27",
+      "netmask": "255.255.255.224",
+      "gateway": "10.10.2.193",
+      "dhcp_range": null,
+      "required_hosts": 25,
+      "usable_hosts": 30
+    },
+    {
+      "site": "BRANCH",
+      "vlan_id": 99,
+      "name": "BR-MGMT",
+      "cidr": "10.10.2.224/28",
+      "netmask": "255.255.255.240",
+      "gateway": "10.10.2.225",
+      "dhcp_range": null,
+      "required_hosts": 12,
+      "usable_hosts": 14
+    },
+    {
+      "site": "HQ",
+      "vlan_id": null,
+      "name": "HQ-CORE-TRANSIT",
+      "cidr": "10.10.3.0/30",
+      "netmask": "255.255.255.252",
+      "gateway": null,
+      "dhcp_range": null,
+      "required_hosts": 2,
+      "usable_hosts": 2
+    },
+    {
+      "site": "WAN",
+      "vlan_id": null,
+      "name": "IPSEC-GRE-TUNNEL0",
+      "cidr": "10.10.3.4/30",
+      "netmask": "255.255.255.252",
+      "gateway": null,
+      "dhcp_range": null,
+      "required_hosts": 2,
+      "usable_hosts": 2
+    },
+    {
+      "site": "WAN",
+      "vlan_id": null,
+      "name": "BACKUP-MPLS-LINK",
+      "cidr": "10.10.3.8/30",
+      "netmask": "255.255.255.252",
+      "gateway": null,
+      "dhcp_range": null,
+      "required_hosts": 2,
+      "usable_hosts": 2
+    },
+    {
+      "site": "CORE",
+      "vlan_id": null,
+      "name": "ROUTER-LOOPBACKS",
+      "cidr": "10.10.3.16/28",
+      "netmask": "255.255.255.240",
+      "gateway": null,
+      "dhcp_range": null,
+      "required_hosts": 3,
+      "usable_hosts": 14
+    }
+  ],
+  "wan_public_links": [
+    {"name": "HQ-ISP-WAN", "cidr": "203.0.113.0/30", "isp_ip": "203.0.113.1", "edge_ip": "203.0.113.2"},
+    {"name": "BR-ISP-WAN", "cidr": "203.0.113.4/30", "isp_ip": "203.0.113.5", "edge_ip": "203.0.113.6"},
+    {"name": "SIMULATED-INTERNET", "cidr": "198.51.100.0/24", "isp_ip": "198.51.100.1", "test_server": "198.51.100.10"}
+  ]
+}

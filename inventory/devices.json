@@ -1,0 +1,49 @@
+{
+  "devices": [
+    {
+      "hostname": "HQ-R1",
+      "site": "HQ",
+      "role": "edge_router",
+      "device_type": "cisco_ios",
+      "host": "10.10.3.17",
+      "port": 22,
+      "config_file": "configs/hq/HQ-R1.cfg"
+    },
+    {
+      "hostname": "HQ-SW1",
+      "site": "HQ",
+      "role": "core_l3_switch",
+      "device_type": "cisco_ios",
+      "host": "10.10.1.193",
+      "port": 22,
+      "config_file": "configs/hq/HQ-SW1.cfg"
+    },
+    {
+      "hostname": "HQ-SW2",
+      "site": "HQ",
+      "role": "access_switch",
+      "device_type": "cisco_ios",
+      "host": "10.10.1.194",
+      "port": 22,
+      "config_file": "configs/hq/HQ-SW2.cfg"
+    },
+    {
+      "hostname": "BR-R1",
+      "site": "BRANCH",
+      "role": "branch_router",
+      "device_type": "cisco_ios",
+      "host": "10.10.3.19",
+      "port": 22,
+      "config_file": "configs/branch/BR-R1.cfg"
+    },
+    {
+      "hostname": "BR-SW1",
+      "site": "BRANCH",
+      "role": "access_switch",
+      "device_type": "cisco_ios",
+      "host": "10.10.2.226",
+      "port": 22,
+      "config_file": "configs/branch/BR-SW1.cfg"
+    }
+  ]
+}

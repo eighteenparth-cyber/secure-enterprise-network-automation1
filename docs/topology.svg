@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <style>
+      .title { font-size: 20px; font-weight: 700; fill: #f8fafc; }
+      .subtitle { font-size: 12px; fill: #94a3b8; }
+      .zone-hq { fill: #0f172a; stroke: #38bdf8; stroke-width: 2; rx: 12; }
+      .zone-br { fill: #0f172a; stroke: #34d399; stroke-width: 2; rx: 12; }
+      .zone-isp { fill: #1e1b4b; stroke: #a78bfa; stroke-width: 2; rx: 12; }
+      .zone-label { font-size: 14px; font-weight: 700; fill: #e2e8f0; }
+      .dev { fill: #1e293b; stroke: #64748b; stroke-width: 1.5; rx: 8; }
+      .dev-r { fill: #172554; stroke: #60a5fa; stroke-width: 1.8; rx: 8; }
+      .dev-sw { fill: #064e3b; stroke: #34d399; stroke-width: 1.8; rx: 8; }
+      .dev-srv { fill: #3b0764; stroke: #c084fc; stroke-width: 1.5; rx: 8; }
+      .dev-title { font-size: 13px; font-weight: 700; fill: #f8fafc; }
+      .dev-sub { font-size: 10.5px; fill: #cbd5e1; }
+      .link { stroke: #94a3b8; stroke-width: 2; fill: none; }
+      .trunk { stroke: #fbbf24; stroke-width: 2.5; fill: none; }
+      .vpn { stroke: #f43f5e; stroke-width: 2.5; stroke-dasharray: 8 5; fill: none; }
+      .backup { stroke: #fb923c; stroke-width: 2; stroke-dasharray: 4 4; fill: none; }
+      .lbl { font-size: 10px; fill: #e2e8f0; font-weight: 600; }
+      .lbl-vpn { font-size: 10.5px; fill: #fda4af; font-weight: 700; }
+      .lbl-bak { font-size: 10px; fill: #fdba74; font-weight: 600; }
+      .pill { rx: 4; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="760" fill="#020617"/>
+  <text x="30" y="36" class="title">Secure 2-Site Enterprise Network Architecture (VLSM + OSPF + IPsec VPN + Automation)</text>
+  <text x="30" y="56" class="subtitle">Supernet: 10.10.0.0/20 | VLANs: 10 (Staff), 20 (Servers), 30 (Guest), 99 (Mgmt) | SSHv2 + AAA + SNMPv3 + Syslog + Netmiko</text>
+
+  <!-- ISP / Internet Zone -->
+  <rect x="370" y="75" width="460" height="125" class="zone-isp"/>
+  <text x="390" y="98" class="zone-label">Simulated WAN / ISP Cloud (RFC 5737)</text>
+
+  <rect x="410" y="115" width="175" height="68" class="dev-r"/>
+  <text x="497" y="136" text-anchor="middle" class="dev-title">ISP-R1 (WAN Core)</text>
+  <text x="497" y="152" text-anchor="middle" class="dev-sub">Gi0/0: 203.0.113.1/30</text>
+  <text x="497" y="167" text-anchor="middle" class="dev-sub">Gi0/1: 203.0.113.5/30</text>
+
+  <rect x="640" y="115" width="165" height="68" class="dev-srv"/>
+  <text x="722" y="136" text-anchor="middle" class="dev-title">INET-WEB</text>
+  <text x="722" y="152" text-anchor="middle" class="dev-sub">198.51.100.10/24</text>
+  <text x="722" y="167" text-anchor="middle" class="dev-sub">External NAT Target</text>
+
+  <line x1="585" y1="149" x2="640" y2="149" class="link"/>
+  <text x="612" y="142" text-anchor="middle" class="lbl">.1/.10</text>
+
+  <!-- HQ Zone -->
+  <rect x="30" y="240" width="550" height="450" class="zone-hq"/>
+  <text x="50" y="266" class="zone-label">Site 1: Headquarters (10.10.0.0/21)</text>
+
+  <!-- Branch Zone -->
+  <rect x="620" y="240" width="550" height="450" class="zone-br"/>
+  <text x="640" y="266" class="zone-label">Site 2: Branch Office (10.10.2.0/23)</text>
+
+  <!-- WAN Links -->
+  <line x1="440" y1="183" x2="290" y2="285" class="link"/>
+  <text x="330" y="226" class="lbl">203.0.113.0/30</text>
+  <line x1="550" y1="183" x2="880" y2="285" class="link"/>
+  <text x="725" y="226" class="lbl">203.0.113.4/30</text>
+
+  <!-- HQ-R1 -->
+  <rect x="195" y="285" width="220" height="82" class="dev-r"/>
+  <text x="305" y="306" text-anchor="middle" class="dev-title">HQ-R1 (Edge Router)</text>
+  <text x="305" y="322" text-anchor="middle" class="dev-sub">Lo0: 10.10.3.17 | Gi0/0: 203.0.113.2 (NAT)</text>
+  <text x="305" y="337" text-anchor="middle" class="dev-sub">Tun0: 10.10.3.5/30 (IPsec + OSPF Cost 10)</text>
+  <text x="305" y="352" text-anchor="middle" class="dev-sub">Gi0/1: 10.10.3.1/30 | Gi0/2: 10.10.3.9/30</text>
+
+  <!-- BR-R1 -->
+  <rect x="785" y="285" width="220" height="82" class="dev-r"/>
+  <text x="895" y="306" text-anchor="middle" class="dev-title">BR-R1 (Branch Edge / ROAS)</text>
+  <text x="895" y="322" text-anchor="middle" class="dev-sub">Lo0: 10.10.3.19 | Gi0/1: 203.0.113.6 (NAT)</text>
+  <text x="895" y="337" text-anchor="middle" class="dev-sub">Tun0: 10.10.3.6/30 (IPsec + OSPF Cost 10)</text>
+  <text x="895" y="352" text-anchor="middle" class="dev-sub">ROAS Gi0/0.10/.20/.30/.99 + ACLs</text>
+
+  <!-- IPsec & Backup links between routers -->
+  <line x1="415" y1="315" x2="785" y2="315" class="vpn"/>
+  <rect x="492" y="295" width="216" height="17" fill="#4c0519" class="pill"/>
+  <text x="600" y="307" text-anchor="middle" class="lbl-vpn">IPsec GRE Tunnel0 (AES-256 / OSPF Area 0)</text>
+
+  <line x1="415" y1="348" x2="785" y2="348" class="backup"/>
+  <rect x="502" y="353" width="196" height="16" fill="#431407" class="pill"/>
+  <text x="600" y="365" text-anchor="middle" class="lbl-bak">Backup MPLS Gi0/2 (10.10.3.8/30, Cost 100)</text>
+
+  <!-- HQ-SW1 -->
+  <rect x="180" y="405" width="250" height="78" class="dev-sw"/>
+  <text x="305" y="426" text-anchor="middle" class="dev-title">HQ-SW1 (L3 Core Switch)</text>
+  <text x="305" y="442" text-anchor="middle" class="dev-sub">Gi1/0/1: 10.10.3.2/30 | Lo0: 10.10.3.18</text>
+  <text x="305" y="457" text-anchor="middle" class="dev-sub">SVIs: V10(.0.1) V20(.1.129) V30(.1.1) V99(.1.193)</text>
+  <text x="305" y="472" text-anchor="middle" class="dev-sub">Inter-VLAN Routing + ACLs + DHCP Relay</text>
+
+  <line x1="305" y1="367" x2="305" y2="405" class="link"/>
+  <text x="355" y="390" class="lbl">10.10.3.0/30</text>
+
+  <!-- HQ-SW2 -->
+  <rect x="55" y="520" width="215" height="72" class="dev-sw"/>
+  <text x="162" y="541" text-anchor="middle" class="dev-title">HQ-SW2 (Access Switch)</text>
+  <text x="162" y="557" text-anchor="middle" class="dev-sub">Mgmt V99: 10.10.1.194/27</text>
+  <text x="162" y="572" text-anchor="middle" class="dev-sub">Port-Security + DHCP Snooping</text>
+
+  <line x1="250" y1="483" x2="180" y2="520" class="trunk"/>
+  <text x="172" y="502" class="lbl">802.1Q Trunk</text>
+
+  <!-- HQ Servers -->
+  <rect x="315" y="520" width="245" height="72" class="dev-srv"/>
+  <text x="437" y="540" text-anchor="middle" class="dev-title">HQ Server Farm (VLAN 20: 10.10.1.128/26)</text>
+  <text x="437" y="556" text-anchor="middle" class="dev-sub">DNS-01: .135 | NMS-01 (Syslog/SNMP/Netmiko): .140</text>
+  <text x="437" y="571" text-anchor="middle" class="dev-sub">AAA-01 (RADIUS/TACACS+): .145 | APP-01: .150</text>
+
+  <line x1="360" y1="483" x2="425" y2="520" class="link"/>
+
+  <!-- HQ Endpoints & Wireless -->
+  <rect x="55" y="618" width="215" height="54" class="dev"/>
+  <text x="162" y="638" text-anchor="middle" class="dev-title">HQ Staff LAN (VLAN 10)</text>
+  <text x="162" y="655" text-anchor="middle" class="dev-sub">10.10.0.0/24 (254 hosts, DHCP)</text>
+
+  <rect x="315" y="618" width="245" height="54" class="dev"/>
+  <text x="437" y="638" text-anchor="middle" class="dev-title">HQ-WLC1 + HQ-AP1 (WPA2/WPA3)</text>
+  <text x="437" y="655" text-anchor="middle" class="dev-sub">Corp-WiFi (V10) | Guest-WiFi (V30: 10.10.1.0/25)</text>
+
+  <line x1="162" y1="592" x2="162" y2="618" class="link"/>
+  <line x1="230" y1="592" x2="365" y2="618" class="trunk"/>
+
+  <!-- BR-SW1 -->
+  <rect x="785" y="425" width="220" height="72" class="dev-sw"/>
+  <text x="895" y="446" text-anchor="middle" class="dev-title">BR-SW1 (Branch Access Switch)</text>
+  <text x="895" y="462" text-anchor="middle" class="dev-sub">Mgmt V99: 10.10.2.226/28</text>
+  <text x="895" y="477" text-anchor="middle" class="dev-sub">Port-Security + BPDU Guard + Snooping</text>
+
+  <line x1="895" y1="367" x2="895" y2="425" class="trunk"/>
+  <text x="945" y="398" class="lbl">802.1Q ROAS Trunk</text>
+
+  <!-- Branch Endpoints -->
+  <rect x="645" y="545" width="160" height="62" class="dev"/>
+  <text x="725" y="566" text-anchor="middle" class="dev-title">Branch Staff (V10)</text>
+  <text x="725" y="582" text-anchor="middle" class="dev-sub">10.10.2.0/25</text>
+  <text x="725" y="596" text-anchor="middle" class="dev-sub">DHCP via BR-R1</text>
+
+  <rect x="820" y="545" width="160" height="62" class="dev"/>
+  <text x="900" y="566" text-anchor="middle" class="dev-title">BR-AP1 (WPA2/WPA3)</text>
+  <text x="900" y="582" text-anchor="middle" class="dev-sub">Corp-WiFi (V10)</text>
+  <text x="900" y="596" text-anchor="middle" class="dev-sub">Guest-WiFi (V30: .2.128/26)</text>
+
+  <rect x="995" y="545" width="150" height="62" class="dev-srv"/>
+  <text x="1070" y="566" text-anchor="middle" class="dev-title">BR-SRV01 (V20)</text>
+  <text x="1070" y="582" text-anchor="middle" class="dev-sub">10.10.2.200/27</text>
+  <text x="1070" y="596" text-anchor="middle" class="dev-sub">Local Print/Cache</text>
+
+  <line x1="830" y1="497" x2="725" y2="545" class="link"/>
+  <line x1="895" y1="497" x2="900" y2="545" class="trunk"/>
+  <line x1="960" y1="497" x2="1070" y2="545" class="link"/>
+
+  <!-- Legend -->
+  <rect x="30" y="706" width="1140" height="38" fill="#0f172a" stroke="#334155" rx="8"/>
+  <line x1="55" y1="725" x2="95" y2="725" class="link"/>
+  <text x="105" y="729" class="lbl">Routed L3 / Access</text>
+  <line x1="230" y1="725" x2="270" y2="725" class="trunk"/>
+  <text x="280" y="729" class="lbl">802.1Q Trunk (VLAN 10,20,30,99)</text>
+  <line x1="485" y1="725" x2="525" y2="725" class="vpn"/>
+  <text x="535" y="729" class="lbl-vpn">IPsec GRE Tunnel0 (OSPF Primary)</text>
+  <line x1="745" y1="725" x2="785" y2="725" class="backup"/>
+  <text x="795" y="729" class="lbl-bak">Backup WAN (OSPF Failover)</text>
+  <text x="985" y="729" class="lbl">Automated via Python Netmiko</text>
+</svg>

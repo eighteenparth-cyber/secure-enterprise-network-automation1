@@ -1,0 +1,24 @@
+name: Network Automation & Config Audit CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run unit & integration tests
+        run: python -m unittest discover -s tests -v
+      - name: Run simulated VLAN provisioning, backups, and network validation
+        run: |
+          python -m automation.provision_vlans --simulate
+          python -m automation.backup_configs --simulate
+          python -m automation.validate_network --simulate

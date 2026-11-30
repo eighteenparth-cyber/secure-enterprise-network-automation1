@@ -1,0 +1,56 @@
+{
+  "vlans": [
+    {"id": 10, "name": "STAFF"},
+    {"id": 20, "name": "SERVERS"},
+    {"id": 30, "name": "GUEST"},
+    {"id": 99, "name": "MGMT"},
+    {"id": 999, "name": "BLACKHOLE"}
+  ],
+  "switch_targets": [
+    {
+      "hostname": "HQ-SW1",
+      "trunk_interfaces": [
+        {
+          "interface": "GigabitEthernet1/0/2",
+          "native_vlan": 99,
+          "allowed_vlans": [10, 20, 30, 99]
+        }
+      ]
+    },
+    {
+      "hostname": "HQ-SW2",
+      "trunk_interfaces": [
+        {
+          "interface": "GigabitEthernet0/1",
+          "native_vlan": 99,
+          "allowed_vlans": [10, 20, 30, 99]
+        },
+        {
+          "interface": "GigabitEthernet0/2",
+          "native_vlan": 99,
+          "allowed_vlans": [10, 30, 99]
+        },
+        {
+          "interface": "GigabitEthernet0/3",
+          "native_vlan": 99,
+          "allowed_vlans": [10, 30, 99]
+        }
+      ]
+    },
+    {
+      "hostname": "BR-SW1",
+      "trunk_interfaces": [
+        {
+          "interface": "GigabitEthernet0/1",
+          "native_vlan": 99,
+          "allowed_vlans": [10, 20, 30, 99]
+        },
+        {
+          "interface": "GigabitEthernet0/2",
+          "native_vlan": 99,
+          "allowed_vlans": [10, 30, 99]
+        }
+      ]
+    }
+  ]
+}

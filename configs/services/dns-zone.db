@@ -1,0 +1,36 @@
+; =====================================================================
+; Internal DNS Zone File: corp.enterprise.internal
+; Host: DNS-01 (10.10.1.135/26, HQ VLAN 20)
+; =====================================================================
+$TTL 3600
+@       IN  SOA dns-01.corp.enterprise.internal. netops.corp.enterprise.internal. (
+                2026113001 ; Serial
+                3600       ; Refresh
+                900        ; Retry
+                604800     ; Expire
+                300 )      ; Minimum TTL
+
+        IN  NS  dns-01.corp.enterprise.internal.
+
+; --- HQ Servers (VLAN 20: 10.10.1.128/26) ---
+dns-01      IN  A   10.10.1.135
+nms-01      IN  A   10.10.1.140
+syslog      IN  CNAME nms-01.corp.enterprise.internal.
+snmp        IN  CNAME nms-01.corp.enterprise.internal.
+aaa-01      IN  A   10.10.1.145
+radius      IN  CNAME aaa-01.corp.enterprise.internal.
+app-01      IN  A   10.10.1.150
+intranet    IN  CNAME app-01.corp.enterprise.internal.
+
+; --- HQ Network Infrastructure (Loopbacks / VLAN 99) ---
+hq-r1       IN  A   10.10.3.17
+hq-sw1      IN  A   10.10.3.18
+hq-sw2      IN  A   10.10.1.194
+hq-wlc1     IN  A   10.10.1.195
+hq-ap1      IN  A   10.10.1.196
+
+; --- Branch Network Infrastructure & Services ---
+br-r1       IN  A   10.10.3.19
+br-sw1      IN  A   10.10.2.226
+br-ap1      IN  A   10.10.2.227
+br-srv01    IN  A   10.10.2.200
